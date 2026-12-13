@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://blmdr.github.io/fleetauditdocs/sitemap.xml

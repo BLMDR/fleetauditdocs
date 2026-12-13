@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCS-150 Due Date Calculator + 2027 Trucking Compliance Deadlines | FleetAuditDocs</title>
+<meta name="description" content="Enter your USDOT number to see when your MCS-150 biennial update is due. Plus every 2027 IFTA, Form 2290 and UCR deadline with weekend shifts, and a free calendar file you can import.">
+<link rel="canonical" href="https://blmdr.github.io/fleetauditdocs/">
+<meta property="og:title" content="MCS-150 due date calculator + 2027 trucking deadlines">
+<meta property="og:description" content="Free tool for owner-operators and small fleets. No sign-up.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%2314213d%22/><path d=%22M14 46 L32 14 L50 46Z%22 fill=%22%23f2a516%22/></svg>">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When is my MCS-150 biennial update due?", "acceptedAnswer": {"@type": "Answer", "text": "The last digit of your USDOT number sets the month (1 = January ... 9 = September, 0 = October). The next-to-last digit sets the year: odd digit means odd-numbered years, even digit means even-numbered years. The update is due by the last day of that month (49 CFR 390.19T)."}}, {"@type": "Question", "name": "Do I have to file the MCS-150 if nothing changed?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. FMCSA requires every entity with a USDOT number to file a biennial update every two years even with no changes. An update filed in the 12 months before the due date counts."}}, {"@type": "Question", "name": "When are IFTA returns due in 2027?", "acceptedAnswer": {"@type": "Answer", "text": "IFTA returns are due the last day of the month after each quarter. In 2027: Q4 2026 return on Mon Feb 1 (Jan 31 is a Sunday), Q1 on Fri Apr 30, Q2 on Mon Aug 2 (Jul 31 is a Saturday), Q3 on Mon Nov 1 (Oct 31 is a Sunday)."}}]}</script>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#17202e;background:#f4f6f9;line-height:1.5}
+header{background:#14213d;color:#fff;padding:28px 20px 34px} .wrap{max-width:980px;margin:0 auto}
+.brand{font-weight:800;letter-spacing:2px;color:#f2a516;font-size:13px}
+h1{font-size:clamp(26px,4.2vw,40px);line-height:1.12;margin:10px 0 8px} h1 span{color:#f2a516}
+header p{color:#cfd6e4;max-width:720px;margin:0}
+main{padding:0 20px 40px} .card{background:#fff;border-radius:14px;box-shadow:0 4px 20px rgba(20,33,61,.08);padding:22px;margin-top:-18px;margin-bottom:22px}
+label{font-weight:700;display:block;margin-bottom:6px} .row{display:flex;gap:10px;flex-wrap:wrap}
+input{font-size:22px;padding:12px 14px;border:2px solid #c8cfdb;border-radius:10px;width:260px;font-family:inherit} input:focus{outline:none;border-color:#f2a516}
+button,.btn{font:inherit;font-weight:800;background:#f2a516;color:#14213d;border:0;border-radius:10px;padding:12px 18px;cursor:pointer;text-decoration:none;display:inline-block}
+button.ghost{background:#e9edf3}
+#result{margin-top:16px;font-size:18px} #result b{color:#14213d} .big{font-size:28px;font-weight:800;color:#14213d}
+.warn{background:#fff3d6;border-left:4px solid #f2a516;padding:10px 14px;border-radius:6px;margin-top:12px;font-size:15px}
+h2{font-size:24px;margin:30px 0 10px;color:#14213d}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:15px}
+th{background:#14213d;color:#fff;text-align:left;padding:10px} td{padding:10px;border-top:1px solid #e3e7ee;vertical-align:top}
+td:first-child{white-space:nowrap;font-weight:700}
+tr[data-cat=tax] td:first-child{border-left:4px solid #1f6feb} tr[data-cat=reg] td:first-child{border-left:4px solid #0f8a5f} tr[data-cat=drug] td:first-child{border-left:4px solid #b4235a}
+.cta{display:flex;gap:20px;align-items:center;background:#14213d;color:#fff;border-radius:14px;padding:22px;margin:28px 0} .cta p{margin:4px 0 12px;color:#cfd6e4}
+.small{font-size:13px;color:#5b6577} footer{padding:20px;text-align:center}
+details{background:#fff;border-radius:10px;padding:12px 16px;margin:8px 0} summary{font-weight:700;cursor:pointer}
+@media(max-width:640px){.cta{display:block} input{width:100%} td:nth-child(3){display:none}}
+</style></head><body>
+<header><div class="wrap"><div class="brand">FLEETAUDITDOCS · FREE TOOL</div>
+<h1>When is your <span>MCS-150</span> due?<br>Plus every 2027 trucking deadline.</h1>
+<p>Type your USDOT number. Get your biennial update date, then download every 2027 IFTA, Form 2290 and UCR deadline as a calendar file. No sign-up, nothing is sent anywhere.</p></div></header>
+<main><div class="wrap">
+<section class="card">
+<label for="dot">Your USDOT number</label>
+<div class="row"><input id="dot" inputmode="numeric" autocomplete="off" placeholder="e.g. 2345673" maxlength="9"><button id="go">Check my date</button></div>
+<div id="result" aria-live="polite"></div>
+</section>
+
+<section class="card">
+<h2 style="margin-top:0">Add the deadlines to your calendar</h2>
+<p>One file with every date below (and your MCS-150 date if you checked it above). Works with Google Calendar, Outlook and iPhone: open the file or import it.</p>
+<div class="row"><button id="ics">Download 2027 deadlines (.ics)</button></div>
+<p class="small">Reminders are set 7 days before each deadline.</p>
+</section>
+
+<h2>2027 federal trucking deadlines</h2>
+<table><thead><tr><th>Due</th><th>What</th><th>Details</th></tr></thead><tbody>
+<tr data-cat="reg"><td>Fri, Jan 1, 2027</td><td>UCR 2027 enforcement begins</td><td>Not registered for 2027 yet? Register now at ucr.gov; states can enforce from Jan 1.</td></tr>
+<tr data-cat="reg"><td>Sun, Jan 31, 2027</td><td>MCS-150: USDOT ends in 1*</td><td>Biennial update due if your USDOT number ends in 1 and the next-to-last digit is ODD.</td></tr>
+<tr data-cat="tax"><td>Mon, Feb 1, 2027</td><td>IFTA Q4 2026 return due</td><td>File &amp; pay your IFTA Q4 2026 return (Jan 31 falls on a Sunday).</td></tr>
+<tr data-cat="reg"><td>Sun, Feb 28, 2027</td><td>MCS-150: USDOT ends in 2*</td><td>Biennial update due if your USDOT number ends in 2 and the next-to-last digit is ODD.</td></tr>
+<tr data-cat="drug"><td>Mon, Mar 15, 2027</td><td>MIS report (only if notified)</td><td>DOT drug &amp; alcohol MIS for 2026, due Mar 15 only if FMCSA asked you for it.</td></tr>
+<tr data-cat="reg"><td>Wed, Mar 31, 2027</td><td>MCS-150: USDOT ends in 3*</td><td>Biennial update due if your USDOT number ends in 3 and the next-to-last digit is ODD.</td></tr>
+<tr data-cat="tax"><td>Fri, Apr 30, 2027</td><td>IFTA Q1 2027 return due</td><td>File &amp; pay your IFTA Q1 2027 return.</td></tr>
+<tr data-cat="reg"><td>Fri, Apr 30, 2027</td><td>MCS-150: USDOT ends in 4*</td><td>Biennial update due if your USDOT number ends in 4 and the next-to-last digit is ODD.</td></tr>
+<tr data-cat="reg"><td>Mon, May 31, 2027</td><td>MCS-150: USDOT ends in 5*</td><td>Biennial update due if your USDOT number ends in 5 and the next-to-last digit is ODD.</td></tr>
+<tr data-cat="reg"><td>Wed, Jun 30, 2027</td><td>MCS-150: USDOT ends in 6*</td><td>Biennial update due if your USDOT number ends in 6 and the next-to-last digit is ODD.</td></tr>
+<tr data-cat="tax"><td>Thu, Jul 1, 2027</td><td>New HVUT tax period starts</td><td>Form 2290 tax period Jul 1, 2027 to Jun 30, 2028 begins.</td></tr>
+<tr data-cat="reg"><td>Sat, Jul 31, 2027</td><td>MCS-150: USDOT ends in 7*</td><td>Biennial update due if your USDOT number ends in 7 and the next-to-last digit is ODD.</td></tr>
+<tr data-cat="tax"><td>Mon, Aug 2, 2027</td><td>IFTA Q2 2027 return due</td><td>File &amp; pay your IFTA Q2 2027 return (Jul 31 falls on a Saturday).</td></tr>
+<tr data-cat="reg"><td>Tue, Aug 31, 2027</td><td>MCS-150: USDOT ends in 8*</td><td>Biennial update due if your USDOT number ends in 8 and the next-to-last digit is ODD.</td></tr>
+<tr data-cat="tax"><td>Tue, Aug 31, 2027</td><td>Form 2290 (HVUT) due</td><td>Annual Form 2290 for trucks first used in July 2027 (tax period Jul 1, 2027 to Jun 30, 2028).</td></tr>
+<tr data-cat="reg"><td>Thu, Sep 30, 2027</td><td>MCS-150: USDOT ends in 9*</td><td>Biennial update due if your USDOT number ends in 9 and the next-to-last digit is ODD.</td></tr>
+<tr data-cat="reg"><td>Fri, Oct 1, 2027</td><td>UCR 2028 portal expected</td><td>UCR registration for the next year has opened Oct 1 in recent years. Confirm at ucr.gov.</td></tr>
+<tr data-cat="reg"><td>Sun, Oct 31, 2027</td><td>MCS-150: USDOT ends in 0*</td><td>Biennial update due if your USDOT number ends in 0 and the next-to-last digit is ODD.</td></tr>
+<tr data-cat="tax"><td>Mon, Nov 1, 2027</td><td>IFTA Q3 2027 return due</td><td>File &amp; pay your IFTA Q3 2027 return (Oct 31 falls on a Sunday).</td></tr>
+<tr data-cat="reg"><td>Fri, Dec 31, 2027</td><td>UCR 2028: pay before Jan 1</td><td>Register and pay UCR 2028 before enforcement starts Jan 1, 2028.</td></tr>
+</tbody></table>
+<p class="small">Form 2290 for trucks first put on the road in other months is due on the last day of the following month (next business day if that is a weekend or legal holiday). <span style="color:#1f6feb">■</span> tax &amp; fuel · <span style="color:#0f8a5f">■</span> registration · <span style="color:#b4235a">■</span> drug &amp; alcohol</p>
+
+<div class="cta"><div><b style="font-size:20px">Want it on the wall?</b><p>The printable 2027 DOT Compliance Calendar has all of this on 12 monthly pages, plus an every-month checklist, driver and vehicle trackers and the MCS-150 finder. 20 pages, US Letter.</p>
+<a class="btn" href="https://fleetauditdocs.etsy.com" rel="noopener">See it in the FleetAuditDocs shop →</a></div></div>
+
+<h2>How the MCS-150 schedule works</h2>
+<details open><summary>The last digit sets the month</summary><p>1 = January, 2 = February … 9 = September, 0 = October. The update is due by the last day of that month.</p></details>
+<details open><summary>The next-to-last digit sets the year</summary><p>Odd (1, 3, 5, 7, 9): file in odd-numbered years, such as 2027. Even (0, 2, 4, 6, 8): file in even-numbered years, such as 2028.</p></details>
+<details><summary>Do I file if nothing changed?</summary><p>Yes. Every USDOT number must file a biennial update every 24 months even without changes. An update filed in the 12 months before your due date counts. Paper forms must be received by FMCSA by the due date.</p></details>
+<details><summary>What happens if I miss it?</summary><p>FMCSA can deactivate your USDOT number and assess civil penalties of up to $1,000 per day, up to $10,000.</p></details>
+<details><summary>Where do I file?</summary><p>Online through FMCSA's Biennial Update page (fmcsa.dot.gov/BiennialUpdate). Also update your MCS-150 whenever your address, phone, email or number of power units changes.</p></details>
+
+<h2>Sources</h2>
+<p class="small">MCS-150: 49 CFR 390.19T; FMCSA Biennial Update page and FAQs. IFTA: base-jurisdiction notices (e.g. Minnesota DPS, Florida HSMV, Virginia DMV) — due the last day of the month after the quarter, next business day if it falls on a weekend or holiday. Form 2290: IRS "When Form 2290 taxes are due". UCR: plan.ucr.gov; FMCSA final rule of Sept 1, 2026. Clearinghouse: 49 CFR 382.701(b). MIS: 49 CFR 382.403. Dates checked December 2026. Your state or base jurisdiction may set its own dates: confirm before you file.</p>
+<p class="small"><b>Not legal or tax advice.</b> Not affiliated with FMCSA, the IRS, IFTA, Inc. or the UCR Plan. This page runs in your browser and does not store or send your USDOT number.</p>
+</div></main>
+<footer class="small">© 2026 FleetAuditDocs · <a href="https://fleetauditdocs.etsy.com">fleetauditdocs.etsy.com</a></footer>
+<script>
+const EVENTS = [["2027-01-01", "UCR 2027 enforcement begins", "reg", "Not registered for 2027 yet? Register now at ucr.gov; states can enforce from Jan 1."], ["2027-01-31", "MCS-150: USDOT ends in 1*", "reg", "Biennial update due if your USDOT number ends in 1 and the next-to-last digit is ODD."], ["2027-02-01", "IFTA Q4 2026 return due", "tax", "File & pay your IFTA Q4 2026 return (Jan 31 falls on a Sunday)."], ["2027-02-01", "2290 for trucks first used in Dec", "tax", "Form 2290 for vehicles first used in December 2026. Jan 31 is a weekend day, so it moves to Mon Feb 1."], ["2027-02-28", "MCS-150: USDOT ends in 2*", "reg", "Biennial update due if your USDOT number ends in 2 and the next-to-last digit is ODD."], ["2027-03-01", "2290 for trucks first used in Jan", "tax", "Form 2290 for vehicles first used in January 2027. Feb 28 is a weekend day, so it moves to Mon Mar 1."], ["2027-03-15", "MIS report (only if notified)", "drug", "DOT drug & alcohol MIS for 2026, due Mar 15 only if FMCSA asked you for it."], ["2027-03-31", "MCS-150: USDOT ends in 3*", "reg", "Biennial update due if your USDOT number ends in 3 and the next-to-last digit is ODD."], ["2027-03-31", "2290 for trucks first used in Feb", "tax", "Form 2290 for vehicles first used in February 2027."], ["2027-04-30", "IFTA Q1 2027 return due", "tax", "File & pay your IFTA Q1 2027 return."], ["2027-04-30", "MCS-150: USDOT ends in 4*", "reg", "Biennial update due if your USDOT number ends in 4 and the next-to-last digit is ODD."], ["2027-04-30", "2290 for trucks first used in Mar", "tax", "Form 2290 for vehicles first used in March 2027."], ["2027-05-31", "MCS-150: USDOT ends in 5*", "reg", "Biennial update due if your USDOT number ends in 5 and the next-to-last digit is ODD."], ["2027-06-01", "2290 for trucks first used in Apr", "tax", "Form 2290 for vehicles first used in April 2027. May 31 is a holiday, so it moves to Tue Jun 1."], ["2027-06-30", "MCS-150: USDOT ends in 6*", "reg", "Biennial update due if your USDOT number ends in 6 and the next-to-last digit is ODD."], ["2027-06-30", "2290 for trucks first used in May", "tax", "Form 2290 for vehicles first used in May 2027."], ["2027-07-01", "New HVUT tax period starts", "tax", "Form 2290 tax period Jul 1, 2027 to Jun 30, 2028 begins."], ["2027-07-31", "MCS-150: USDOT ends in 7*", "reg", "Biennial update due if your USDOT number ends in 7 and the next-to-last digit is ODD."], ["2027-08-02", "IFTA Q2 2027 return due", "tax", "File & pay your IFTA Q2 2027 return (Jul 31 falls on a Saturday)."], ["2027-08-02", "2290 for trucks first used in Jun", "tax", "Form 2290 for vehicles first used in June 2027. Jul 31 is a weekend day, so it moves to Mon Aug 2."], ["2027-08-31", "MCS-150: USDOT ends in 8*", "reg", "Biennial update due if your USDOT number ends in 8 and the next-to-last digit is ODD."], ["2027-08-31", "Form 2290 (HVUT) due", "tax", "Annual Form 2290 for trucks first used in July 2027 (tax period Jul 1, 2027 to Jun 30, 2028)."], ["2027-09-30", "MCS-150: USDOT ends in 9*", "reg", "Biennial update due if your USDOT number ends in 9 and the next-to-last digit is ODD."], ["2027-09-30", "2290 for trucks first used in Aug", "tax", "Form 2290 for vehicles first used in August 2027."], ["2027-10-01", "UCR 2028 portal expected", "reg", "UCR registration for the next year has opened Oct 1 in recent years. Confirm at ucr.gov."], ["2027-10-31", "MCS-150: USDOT ends in 0*", "reg", "Biennial update due if your USDOT number ends in 0 and the next-to-last digit is ODD."], ["2027-11-01", "IFTA Q3 2027 return due", "tax", "File & pay your IFTA Q3 2027 return (Oct 31 falls on a Sunday)."], ["2027-11-01", "2290 for trucks first used in Sep", "tax", "Form 2290 for vehicles first used in September 2027. Oct 31 is a weekend day, so it moves to Mon Nov 1."], ["2027-11-30", "2290 for trucks first used in Oct", "tax", "Form 2290 for vehicles first used in October 2027."], ["2027-12-31", "2290 for trucks first used in Nov", "tax", "Form 2290 for vehicles first used in November 2027. Dec 31 is a holiday, so it moves to Mon Jan 3. Dec 31 is the observed New Year's federal holiday; file by Dec 30 to be safe."], ["2027-12-31", "UCR 2028: pay before Jan 1", "reg", "Register and pay UCR 2028 before enforcement starts Jan 1, 2028."]];
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+function mcs(dotStr, today) {
+  const s = String(dotStr).replace(/\D/g, "");
+  if (s.length < 2) return null;
+  const last = +s[s.length-1], prev = +s[s.length-2];
+  const month = last === 0 ? 10 : last;           // 1..10
+  const odd = prev % 2 === 1;
+  let year = today.getFullYear();
+  if ((year % 2 === 1) !== odd) year += 1;
+  let due = new Date(year, month, 0);               // last day of month
+  if (due < new Date(today.getFullYear(), today.getMonth(), today.getDate())) { year += 2; due = new Date(year, month, 0); }
+  return { month, year, due, odd };
+}
+let mine = null;
+function show() {
+  const v = document.getElementById("dot").value;
+  const r = mcs(v, new Date());
+  const out = document.getElementById("result");
+  if (!r) { out.innerHTML = "Enter at least the last two digits of your USDOT number."; mine = null; return; }
+  mine = r;
+  const days = Math.ceil((r.due - new Date()) / 86400000);
+  out.innerHTML = `<div>Your next MCS-150 biennial update is due by</div><div class="big">${r.due.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"})}</div>
+  <div>${days} days from today. Your number ends in <b>${v.replace(/\D/g,"").slice(-2)}</b>: last digit → <b>${MONTHS[r.month-1]}</b>, next-to-last digit is <b>${r.odd ? "odd → odd years" : "even → even years"}</b>.</div>
+  ${days <= 365 ? '<div class="warn">An update filed now counts, because it is within the 12 months before your due date.</div>' : ""}`;
+}
+document.getElementById("go").onclick = show;
+document.getElementById("dot").addEventListener("keydown", e => { if (e.key === "Enter") show(); });
+function icsDate(d) { return d.replace(/-/g, ""); }
+function nextDay(iso) { const d = new Date(iso + "T00:00:00Z"); d.setUTCDate(d.getUTCDate()+1); return d.toISOString().slice(0,10); }
+function esc(t) { return t.replace(/[\\,;]/g, m => "\\" + m); }
+document.getElementById("ics").onclick = () => {
+  const items = EVENTS.filter(e => !e[1].startsWith("MCS-150")).map(e => ({d:e[0], t:e[1], x:e[3]}));
+  if (mine) { const iso = `${mine.due.getFullYear()}-${String(mine.due.getMonth()+1).padStart(2,"0")}-${String(mine.due.getDate()).padStart(2,"0")}`;
+    items.push({d: iso, t: "MCS-150 biennial update due", x: "File at fmcsa.dot.gov/BiennialUpdate"}); }
+  const stamp = new Date().toISOString().replace(/[-:]/g,"").slice(0,15) + "Z";
+  let s = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//FleetAuditDocs//2027 deadlines//EN\r\nCALSCALE:GREGORIAN\r\n";
+  items.forEach((it, i) => {
+    s += `BEGIN:VEVENT\r\nUID:fad-2027-${i}-${icsDate(it.d)}@fleetauditdocs\r\nDTSTAMP:${stamp}\r\nDTSTART;VALUE=DATE:${icsDate(it.d)}\r\nDTEND;VALUE=DATE:${icsDate(nextDay(it.d))}\r\nSUMMARY:${esc(it.t)}\r\nDESCRIPTION:${esc(it.x + " Not legal advice - confirm with the agency. Free tool: blmdr.github.io/fleetauditdocs")}\r\nBEGIN:VALARM\r\nTRIGGER:-P7D\r\nACTION:DISPLAY\r\nDESCRIPTION:${esc(it.t)}\r\nEND:VALARM\r\nEND:VEVENT\r\n`;
+  });
+  s += "END:VCALENDAR\r\n";
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([s], {type: "text/calendar"}));
+  a.download = "trucking-deadlines-2027.ics"; a.click();
+};
+if (typeof module !== "undefined") module.exports = { mcs };
+</script>
+</body></html>
